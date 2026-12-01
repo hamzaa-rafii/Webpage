@@ -196,6 +196,7 @@ body {
   color: var(--text-secondary);
   position: relative;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-item::after {
@@ -383,7 +384,7 @@ body {
 
 .news-date {
   display: inline-block;
-  min-width: 48px;
+  min-width: 68px;
   margin-right: 12px;
   color: var(--accent);
   font-weight: 500;
@@ -541,6 +542,47 @@ hr {
 }
 
 .card .role-title { margin-top: 0; }
+
+.role-summary {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 2px 0 0;
+  text-align: left;
+}
+
+.role-points {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.role-points li { margin-bottom: 3px; }
+.role-points li::marker { color: var(--accent); }
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-tag {
+  font-size: 0.72rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--accent-dim);
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
 .card .role-desc  { margin-bottom: 0; text-align: left; }
 
 .role-subtitle {
@@ -796,3 +838,29 @@ hr {
   .corner.bottom-left { bottom: 12px; left: 12px;  }
   .corner.bottom-right{ bottom: 12px; right: 12px; }
 }
+
+/* Research-area chips on the Research page: left-aligned, tighter than the home page */
+.research-tags {
+  justify-content: flex-start;
+  margin: 4px 0 12px;
+}
+
+/* Education / service lists on the About page */
+.about-page .edu-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  text-align: left;
+  font-size: 1rem;
+}
+.edu-list li { padding: 6px 0; line-height: 1.5; }
+.edu-degree  { font-weight: 500; color: var(--text-primary); }
+.edu-year {
+  float: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-left: 12px;
+}
+.edu-note { font-size: 0.88rem; color: var(--text-secondary); }
+.about-page > *:nth-child(n+7) { animation-delay: 0.6s; }

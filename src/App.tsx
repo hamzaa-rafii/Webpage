@@ -236,8 +236,14 @@ function HeroViz() {
   );
 }
 
-/* Flip card: shows title only; hover reveals hint; click flips to show description. */
-function Card({ title, desc }: { title: string; desc: string }) {
+/* Flip card: front shows title, a one-line summary and optional tags; click flips to show bullet points and an optional link. */
+function Card({ title, summary, points, tags, link }: {
+  title: string;
+  summary: string;
+  points: string[];
+  tags?: string[];
+  link?: { label: string; href: string };
+}) {
   const [phase, setPhase] = useState<'' | 'out' | 'in'>('');
   const [face, setFace] = useState<'front' | 'back'>('front');
 
@@ -275,9 +281,24 @@ function Card({ title, desc }: { title: string; desc: string }) {
             </>
           ) : title}
         </p>
-        {face === 'back' && <p className="role-desc">{desc}</p>}
+        <p className="role-summary">{summary}</p>
+        {face === 'front' && tags && (
+          <div className="card-tags">
+            {tags.map((t) => <span key={t} className="card-tag">{t}</span>)}
+          </div>
+        )}
+        {face === 'back' && (
+          <ul className="role-points">
+            {points.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        )}
+        {face === 'back' && link && (
+          <a className="inplace card-link" href={link.href} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+            {link.label} →
+          </a>
+        )}
         <p className="card-hint">
-          {face === 'front' ? '(click to reveal details)' : '(click to close)'}
+          {face === 'front' ? '(click for details)' : '(click to close)'}
         </p>
       </div>
     </div>
@@ -379,9 +400,9 @@ function App() {
   const [theme, setTheme] = useState<string>(() => localStorage.getItem('theme-pref') || 'light');
 
   const tagline = useTypewriter([
-    'robust optimization.',
-    'uncertainty-aware decision-making.',
-    'reliable machine learning systems.',
+    'first-order optimization.',
+    'decision-making under uncertainty.',
+    'robust and efficient AI.',
   ]);
 
   useEffect(() => {
@@ -425,12 +446,22 @@ function App() {
             <img className={`me ${isTopLayout ? 'shrink' : ''}`} src="me.png" alt="Profile" />
           </div>
           <div className={`nav-bar ${isTopLayout ? 'top' : ''}`}>
-            <div className={`nav-item ${page === 'home'                ? 'active' : ''}`} onClick={handleNavigationHome}>Home</div>
-            <div className={`nav-item ${page === 'about'               ? 'active' : ''}`} onClick={() => handleNavigation('about')}>About</div>
-            <div className={`nav-item ${page === 'research-experience' ? 'active' : ''}`} onClick={() => handleNavigation('research-experience')}>Research</div>
-            <div className={`nav-item ${page === 'teaching-experience' ? 'active' : ''}`} onClick={() => handleNavigation('teaching-experience')}>Teaching</div>
-            <div className={`nav-item ${page === 'publications'        ? 'active' : ''}`} onClick={() => handleNavigation('publications')}>Publications</div>
-            <div className={`nav-item ${page === 'talks'               ? 'active' : ''}`} onClick={() => handleNavigation('talks')}>Talks</div>
+            {[
+              { id: 'home',                label: 'Home' },
+              { id: 'about',               label: 'About' },
+              { id: 'research-experience', label: 'Research' },
+              { id: 'teaching-experience', label: 'Teaching' },
+              { id: 'publications',        label: 'Publications' },
+              { id: 'talks',               label: 'Talks & Posters' },
+            ].map(({ id, label }) => (
+              <div
+                key={id}
+                className={`nav-item ${page === id ? 'active' : ''}`}
+                onClick={() => (id === 'home' ? handleNavigationHome() : handleNavigation(id))}
+              >
+                {label}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -457,10 +488,9 @@ function App() {
 
         {page === 'home' && (
           <div className="home-tags">
-            <span className="home-tag">Robust Optimization</span>
-            <span className="home-tag">Uncertainty Quantification</span>
-            <span className="home-tag">Statistical Decision Theory</span>
-            <span className="home-tag">Machine Learning</span>
+            <span className="home-tag">First-Order Optimization</span>
+            <span className="home-tag">Decision-Making under Uncertainty</span>
+            <span className="home-tag">Robust &amp; Efficient AI</span>
           </div>
         )}
 
@@ -468,19 +498,30 @@ function App() {
           <div className="home-news">
             <p className="news-title">Recent</p>
             <ul>
-              <li><span className="news-date">2026</span> Gave a technical presentation on DREAM at the INFORMS Annual Meeting in San Francisco (<a className="inplace" href="slides/INFORMS2026_DREAM.pdf" target="_blank" rel="noreferrer">slides</a>).</li>
-              <li><span className="news-date">2026</span> New preprint on arXiv: <a className="inplace" href="https://arxiv.org/abs/2610.37444" target="_blank" rel="noreferrer">DREAM: Delay-Resistant Acceleration with Momentum</a>.</li>
-              <li><span className="news-date">2024</span> Teaching Assistant for Machine Learning &amp; Programming Methodology at Rutgers.</li>
-              <li><span className="news-date">2024</span> Joined the INSPIRE Lab to work on uncertainty-aware, reliable ML systems.</li>
-            </ul>
+              <li><span className="news-date">Nov 2026</span> Presented DREAM at the INFORMS Annual Meeting in San Francisco (<a className="inplace" href="slides/INFORMS2026_DREAM.pdf" target="_blank" rel="noreferrer">slides</a>).</li>
+              <li><span className="news-date">Oct 2026</span> New preprint: <a className="inplace" href="https://arxiv.org/abs/2610.37444" target="_blank" rel="noreferrer">DREAM: Delay-Resistant Acceleration with Momentum</a>.</li>
+              <li><span className="news-date">Aug 2026</span> Became President of the ECE Graduate Student Association at Rutgers.</li>            </ul>
           </div>
         )}
 
         {page === 'about' && (
           <div className="about-page">
-            <p>I am a PhD student in Electrical &amp; Computer Engineering at <a className="inplace" href="https://www.rutgers.edu" target="_blank" rel="noreferrer">Rutgers University</a>, co-advised by <a className="inplace" href="https://www.inspirelab.us/people/" target="_blank" rel="noreferrer">Prof. Waheed Bajwa</a> in the INSPIRE Lab and <a className="inplace" href="https://www.business.rutgers.edu/faculty/mert-gurbuzbaalaban" target="_blank" rel="noreferrer">Prof. Mert Gurbuzbalaban</a>. My research lies at the intersection of machine learning, optimization, and statistical decision theory.</p>
-            <p>I completed my Bachelor of Science in Electrical Engineering at <a className="inplace" href="https://www.lums.edu.pk/" target="_blank" rel="noreferrer">Lahore University of Management Sciences</a> (LUMS), where I worked as a Research Assistant at the <a className="inplace" href="https://city.lums.edu.pk/" target="_blank" rel="noreferrer">Center for Intelligent Systems &amp; Networks Research</a> (CITY) under <a className="inplace" href="https://city.lums.edu.pk/tahir/" target="_blank" rel="noreferrer">Dr. Muhammad Tahir</a> &amp; <a className="inplace" href="https://city.lums.edu.pk/momin-ayub/" target="_blank" rel="noreferrer">Dr. Momin Uppal</a>. During this time, I gained experience in deep learning, data analytics, and AI technologies, which laid the foundation for my current research.</p>
-            <p>Outside of research, I enjoy playing cricket and volleyball, as well as watching TV shows and anime. I am also an avid video game enthusiast, with a particular interest in story-driven and immersive titles.</p>
+            <p>I'm a Ph.D. student in Electrical &amp; Computer Engineering at <a className="inplace" href="https://www.rutgers.edu" target="_blank" rel="noreferrer">Rutgers University</a>, co-advised by <a className="inplace" href="https://www.inspirelab.us/people/" target="_blank" rel="noreferrer">Prof. Waheed U. Bajwa</a> (INSPIRE Lab) and <a className="inplace" href="https://www.business.rutgers.edu/faculty/mert-gurbuzbaalaban" target="_blank" rel="noreferrer">Prof. Mert Gürbüzbalaban</a>. I work on first-order optimization and decision-making under uncertainty: how momentum methods cope with delayed gradients, and when a model should defer to an expert.</p>
+            <p>Before Rutgers, I earned my B.S. in Electrical Engineering from <a className="inplace" href="https://www.lums.edu.pk/" target="_blank" rel="noreferrer">LUMS</a>, where I did research at the <a className="inplace" href="https://city.lums.edu.pk/" target="_blank" rel="noreferrer">CITY Lab</a> with <a className="inplace" href="https://city.lums.edu.pk/tahir/" target="_blank" rel="noreferrer">Prof. Muhammad Tahir</a> and <a className="inplace" href="https://city.lums.edu.pk/momin-ayub/" target="_blank" rel="noreferrer">Prof. Momin Uppal</a> on diffusion models and urban demand forecasting.</p>
+            <p className="section-heading">Education</p>
+            <hr />
+            <ul className="edu-list">
+              <li><span className="edu-degree">Ph.D., Electrical &amp; Computer Engineering</span> · Rutgers University <span className="edu-year">2024–present</span><br /><span className="edu-note">Signal and Information Processing</span></li>
+              <li><span className="edu-degree">B.S., Electrical Engineering</span> · LUMS <span className="edu-year">2019–2023</span><br /><span className="edu-note">Graduated with Distinction · Dean's Honor List</span></li>
+            </ul>
+            <p className="section-heading">Service</p>
+            <hr />
+            <ul className="edu-list">
+              <li><span className="edu-degree">President, ECE Graduate Student Association</span> · Rutgers University <span className="edu-year">2026–present</span></li>
+            </ul>
+            <p className="section-heading">Outside research</p>
+            <hr />
+            <p>Cricket, volleyball, anime, and competitive games like Counter-Strike and Pokémon Champions.</p>
           </div>
         )}
 
@@ -488,23 +529,61 @@ function App() {
           <div className="about-page">
             <p className="section-heading">Research areas</p>
             <hr />
+            <div className="home-tags research-tags">
+              <span className="home-tag">First-Order Optimization</span>
+              <span className="home-tag">Decision-Making under Uncertainty</span>
+              <span className="home-tag">Robust &amp; Efficient AI</span>
+            </div>
             <p className="role-desc">
-              My research spans machine learning, optimization, uncertainty quantification, and statistical decision theory — with a focus on robust optimization methods and uncertainty-aware decision-making under resource constraints.
+              How do optimization algorithms behave when their inputs are delayed or imperfect, and when should a learning system trust its own prediction versus defer to an expert?
             </p>
             <p className="section-heading">Experience</p>
             <hr />
             <p className="section-heading" style={{ marginTop: 0 }}>Rutgers University</p>
             <div className="timeline">
               <Card
-                title="Graduate Researcher — INSPIRE Lab"
-                desc="Performed primary data collection for large-scale technology adoption projects (TOD). Experimented with GANs and first-order models for the ethical use of DeepFake technologies. Assisted in AI-related projects at the intersection of signal processing, computer vision, and applied machine learning."
+                title="Robust First-Order Methods under Delay — 2026–Present"
+                summary="How well do momentum methods hold up when gradients arrive late?"
+                tags={['Optimization', 'Momentum', 'Theory']}
+                points={[
+                  'Extend delay analyses from gradient descent to general momentum methods',
+                  'Derive theoretical guarantees and verify them in simulation',
+                  'Reproducible codebase; led to the DREAM preprint',
+                ]}
+                link={{ label: 'Read the DREAM preprint', href: 'https://arxiv.org/abs/2610.37444' }}
+              />
+              <Card
+                title="Efficient Decision-Making under Uncertainty — 2025–Present"
+                summary="When should a model answer, and when should it defer to an expert?"
+                tags={['Learning to Defer', 'Uncertainty']}
+                points={[
+                  'Statistically grounded rules for learning-to-defer',
+                  'Balance model confidence, deferral cost, and compute',
+                  'Experiment pipelines for uncertainty-guided classification',
+                ]}
               />
             </div>
             <p className="section-heading">Lahore University of Management Sciences</p>
             <div className="timeline">
               <Card
-                title="Student Research Assistant — CITY Lab"
-                desc="Conducted research on machine learning, optimization, and statistical decision-making, with a focus on uncertainty-aware early-exit systems. Designed and implemented architectures that integrate lightweight device models, uncertainty modules, and expert models to enable efficient and reliable decision-making under resource constraints."
+                title="Training-Free Guidance for Stable Diffusion 2 — 2023–2024"
+                summary="Getting text-to-image models to follow prompts better, without retraining."
+                tags={['Diffusion Models', 'Computer Vision']}
+                points={[
+                  'Analyzed cross-attention between prompt words and image regions',
+                  'Studied how text conditioning shapes intermediate representations',
+                  'Explored training-free guidance for prompt adherence and quality',
+                ]}
+              />
+              <Card
+                title="Forecasting Taxi Demand in Lahore — 2022–2023"
+                summary="Senior-year project with Prof. Muhammad Tahir, using real Careem ride data."
+                tags={['Time Series', 'Deep Learning']}
+                points={[
+                  'Built and visualized geo-temporal demand features',
+                  'Designed an LSTM + Vision Transformer forecasting model',
+                  'Analyzed spatial and temporal drivers of demand',
+                ]}
               />
             </div>
           </div>
@@ -515,23 +594,48 @@ function App() {
             <p className="section-heading">Rutgers University</p>
             <div className="timeline">
               <Card
-                title="Machine Learning — Fall 2024"
-                desc="Assisted in course delivery by holding office hours, guiding students through theoretical concepts and practical assignments, and supporting exam preparation."
+                title="Machine Learning for Engineers — Fall 2024, Fall 2025"
+                summary="TA for Prof. Waheed U. Bajwa · 50+ students"
+                points={[
+                  'Led weekly recitations',
+                  'Held office hours and wrote quizzes',
+                  'Graded exams and reviewed final projects',
+                ]}
               />
               <Card
-                title="Programming Methodology — Fall 2024"
-                desc="Facilitated lab sessions, graded assignments, and mentored students in fundamental programming skills, problem-solving techniques, and structured software development practices."
+                title="Programming Methodology II — Fall 2024"
+                summary="TA for Prof. Yao Liu · 100+ students"
+                points={[
+                  'Held office hours and helped students debug code',
+                  'Graded and proctored exams',
+                ]}
               />
             </div>
             <p className="section-heading">Lahore University of Management Sciences</p>
             <div className="timeline">
               <Card
-                title="Engineering Model — Fall 2021"
-                desc="Assisted students in applied mathematical modeling and simulations."
+                title="Engineering Laboratory — Spring 2023"
+                summary="TA for Prof. Momin Uppal · 100+ students"
+                points={[
+                  'Ran weekly lab sessions on electrical circuits',
+                  'Graded lab manuals and final projects',
+                ]}
               />
               <Card
-                title="Electromagnetic Field and Waves — Fall 2022"
-                desc="Supported course instruction, graded assignments, and provided tutorial sessions."
+                title="Electromagnetic Fields and Waves — Fall 2022"
+                summary="TA for Prof. Imran Cheema"
+                points={[
+                  'Designed weekly assignments and tutorials',
+                  'Graded coursework',
+                ]}
+              />
+              <Card
+                title="Engineering Models — Fall 2021"
+                summary="TA for Prof. Hasan Mohy-ud-Din"
+                points={[
+                  'Held weekly office hours on differential equations',
+                  'Managed quizzes, exams, and assignments',
+                ]}
               />
             </div>
           </div>
@@ -564,6 +668,17 @@ function App() {
               event="INFORMS Annual Meeting · San Francisco, CA · November 2026"
               links={[
                 { label: 'Slides', href: 'slides/INFORMS2026_DREAM.pdf' },
+                { label: 'Paper',  href: 'https://arxiv.org/abs/2610.37444' },
+              ]}
+            />
+            <p className="section-heading">Posters</p>
+            <hr />
+            <Talk
+              title="DREAM: Delay-Resistant Acceleration with Momentum"
+              note="Joint work with Mert Gürbüzbalaban, Necdet Serhat Aybat, and Waheed U. Bajwa"
+              event="Rutgers ECE Research Day · 2026"
+              links={[
+                { label: 'Poster', href: 'posters/ResearchDay2026_DREAM.pdf' },
                 { label: 'Paper',  href: 'https://arxiv.org/abs/2610.37444' },
               ]}
             />
