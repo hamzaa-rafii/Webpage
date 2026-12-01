@@ -165,7 +165,7 @@ function HeroViz() {
       ctx.beginPath(); ctx.moveTo(PL, PT); ctx.lineTo(PL, H - PB); ctx.lineTo(W - PR, H - PB); ctx.stroke();
       ctx.globalAlpha = 0.25; ctx.lineWidth = 0.5;
       for (let i = 1; i <= 4; i++) { const x = PL + (i / 4) * cW; ctx.beginPath(); ctx.moveTo(x, H - PB); ctx.lineTo(x, H - PB + 4); ctx.stroke(); }
-      ctx.fillStyle = contour; ctx.globalAlpha = 0.5; ctx.font = '10px Roboto, sans-serif';
+      ctx.fillStyle = contour; ctx.globalAlpha = 0.5; ctx.font = '10px "IBM Plex Sans", sans-serif';
       ctx.fillText('loss', PL + 4, PT + 10); ctx.fillText('epoch →', W - PR - 54, H - PB + 14);
       if (lossPts < 2) return;
       ctx.globalAlpha = 0.9; ctx.strokeStyle = accent; ctx.lineWidth = 1.8; ctx.lineJoin = 'round';
@@ -180,7 +180,7 @@ function HeroViz() {
       ctx.beginPath(); ctx.arc(lx, ly, 3.5, 0, Math.PI * 2); ctx.fill();
       if (lossPts >= N) {
         ctx.globalAlpha = Math.min(1, lossHold / 20);
-        ctx.font = '11px Roboto, sans-serif'; ctx.fillStyle = accent;
+        ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.fillStyle = accent;
         ctx.fillText('converged ✓', lx - 48, ly - 14);
       }
     };

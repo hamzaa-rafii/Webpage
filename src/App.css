@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
 
 :root {
   --bg:             #18181b;
@@ -57,7 +57,7 @@ body {
   max-height: 100%;
   margin: 0;
   flex-direction: column;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   transition: background-color 0.4s ease;
   overflow-x: hidden;
 }
@@ -190,7 +190,7 @@ body {
 }
 
 .nav-item {
-  font-family: 'Roboto', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 400;
   cursor: pointer;
   color: var(--text-secondary);
@@ -232,11 +232,11 @@ body {
 }
 
 .home-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 2.6rem;
   font-weight: 400;
   color: var(--text-primary);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.8px;
   margin-bottom: 8px;
   margin-top: 0;
   /* left-to-right reveal wipe */
@@ -357,8 +357,8 @@ body {
 }
 
 .news-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.15rem;
   font-weight: 500;
   color: var(--text-primary);
   text-align: center;
@@ -457,8 +457,8 @@ body {
 
 /* ── Section headings ──────────────────────────────────────────────── */
 .section-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 1.15rem;
   font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 0;
@@ -586,7 +586,7 @@ hr {
 .card .role-desc  { margin-bottom: 0; text-align: left; }
 
 .role-subtitle {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'IBM Plex Serif', serif;
   font-style: italic;
   font-weight: 400;
   color: var(--text-secondary);
@@ -666,9 +666,9 @@ hr {
 }
 
 .about-page .pub-venue {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'IBM Plex Serif', serif;
   font-style: italic;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--text-body);
   opacity: 0.8;
   margin-top: 2px;
@@ -857,7 +857,7 @@ hr {
 .edu-degree  { font-weight: 500; color: var(--text-primary); }
 .edu-year {
   float: right;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'IBM Plex Serif', serif;
   font-style: italic;
   color: var(--text-secondary);
   margin-left: 12px;
